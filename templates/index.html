@@ -3,9 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>home</title>
+    <title>M.E.R.I.T Chat-Bot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <h1>Hello</h1>
+    <main class="container">
+        <header class="chat-header">
+            <div>
+                <h1>M.E.R.I.T Chat-Bot</h1>
+                <p>Ask about admissions, courses, facilities, and more!</p>
+            </div>
+            <form method="POST" action="{{ url_for('clear_chat') }}">
+                <button type="submit" class="btn-clear">Clear</button>
+            </form>
+        </header>
+
+        <section class="chat-messages">
+            {% if chat_history %}
+                {% for msg in chat_history %}
+                <div class="message {{ msg.sender }}">
+                    <p>{{ msg.message }}</p>
+                </div>
+                {% endfor %}
+            {% else %}
+            <div class="welcome">
+                <h2>👋 Welcome to M.E.R.I.T</h2>
+                <p>Ask me anything about our college!</p>
+            </div>
+            {% endif %}
+        </section>
+
+        <footer class="chat-input">
+            <form method="POST" action="{{ url_for('chat') }}">
+                <input type="text" name="message" placeholder="Type your question..." autocomplete="off" required autofocus>
+                <button type="submit">Send</button>
+            </form>
+        </footer>
+    </main>
 </body>
 </html>
