@@ -1,6 +1,5 @@
 # chat bot 
 
-# https://streamlit.io
 
 # LangChain for orchestration
 
@@ -23,11 +22,11 @@
 - Embedding Generation - Convert text to vectors 
 - Elasticsearch
 
-- Vector Database - Store and retrieve embeddings - vectorDB 
+- Vector Database - Store and retrieve embeddings - chromadb 
 
-- LLM Integration - Generate answers from retrieved context - ollama
+- LLM Integration - Generate answers from retrieved context  tinyllama
 
-- Chat Interface - User interaction layer - streamlit
+- Chat Interface - User interaction layer - flask
 
 
 # workflow
